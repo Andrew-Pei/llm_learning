@@ -244,11 +244,16 @@ body {
     margin-top: 1rem;
 }
 
+.example-indicator {
+    text-align: center;
+}
+
 .example-bad,
 .example-good {
     padding: 15px;
     border-radius: 8px;
     margin-bottom: 10px;
+    transition: var(--transition);
 }
 
 .example-bad {
@@ -259,6 +264,21 @@ body {
 .example-good {
     background: #f0fff4;
     border-left: 4px solid #28a745;
+}
+
+.prompt-navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.prompt-navigation button {
+    transition: var(--transition);
+}
+
+.prompt-navigation button:hover {
+    transform: translateY(-2px);
 }
 
 /* Fun Fact Card */
@@ -385,6 +405,57 @@ body {
     margin: 0;
     color: var(--dark-color);
     line-height: 1.6;
+}
+
+/* Summary Card */
+.summary-card {
+    border: none;
+    border-radius: 20px;
+    box-shadow: var(--card-shadow);
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    border: 2px solid var(--primary-color);
+}
+
+.summary-card .card-body {
+    padding: 40px;
+}
+
+.summary-content h5 {
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+}
+
+.summary-content .list-group-item {
+    background: transparent;
+    border: none;
+    padding: 15px 0;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.summary-content .list-group-item:last-child {
+    border-bottom: none;
+}
+
+.summary-content .list-group-item strong {
+    color: var(--dark-color);
+}
+
+.summary-item {
+    padding: 15px;
+    background: var(--light-bg);
+    border-radius: 10px;
+    transition: var(--transition);
+}
+
+.summary-item:hover {
+    background: #e3f2fd;
+    transform: translateY(-3px);
+}
+
+.summary-item p {
+    font-size: 0.9rem;
+    color: var(--dark-color);
 }
 
 /* Footer */

@@ -190,16 +190,29 @@
               <div class="card-body">
                 <p class="mb-3">学习如何用更好的方式向AI提问：</p>
                 <div class="prompt-examples">
-                  <div class="example-bad">
-                    <strong class="text-danger">❌ 不好的提示：</strong>
-                    <p class="mb-0">"写篇文章"</p>
+                  <div class="example-indicator mb-3">
+                    <span class="badge bg-primary">示例 <span id="current-example">1</span> / 4</span>
                   </div>
-                  <div class="example-good">
-                    <strong class="text-success">✅ 好的提示：</strong>
-                    <p class="mb-0">
-                      "请写一篇500字的文章，主题是'环境保护的重要性'，
-                      目标读者是中学生，语言要生动有趣"
-                    </p>
+                  <div id="prompt-container">
+                    <div class="example-bad">
+                      <strong class="text-danger">❌ 不好的提示：</strong>
+                      <p class="mb-0" id="bad-prompt">"写篇文章"</p>
+                    </div>
+                    <div class="example-good">
+                      <strong class="text-success">✅ 好的提示：</strong>
+                      <p class="mb-0" id="good-prompt">
+                        "请写一篇500字的文章，主题是'环境保护的重要性'，
+                        目标读者是中学生，语言要生动有趣"
+                      </p>
+                    </div>
+                  </div>
+                  <div class="prompt-navigation mt-3 text-center">
+                    <button class="btn btn-outline-secondary btn-sm me-2" onclick="prevExample()">
+                      <i class="bi bi-arrow-left"></i> 上一个
+                    </button>
+                    <button class="btn btn-outline-secondary btn-sm" onclick="nextExample()">
+                      下一个 <i class="bi bi-arrow-right"></i>
+                    </button>
                   </div>
                 </div>
               </div>

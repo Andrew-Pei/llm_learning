@@ -1,3 +1,26 @@
+// 提示词示例数据
+const promptExamples = [
+    {
+        bad: '"写篇文章"',
+        good: '"请写一篇500字的文章，主题是\'环境保护的重要性\'，目标读者是中学生，语言要生动有趣"'
+    },
+    {
+        bad: '"解释量子物理"',
+        good: '"请用通俗易懂的语言向我解释量子物理的核心概念，假设我是一个14岁的中学生，请用生活中的例子来说明"'
+    },
+    {
+        bad: '"帮我写代码"',
+        good: '"请用Python编写一个计算器程序，支持加减乘除运算，并添加简单的用户界面和错误处理功能"'
+    },
+    {
+        bad: '"翻译这段话"',
+        good: '"请将以下中文翻译成英文，注意保持原文的语气和风格，使用正式但不过于生硬的表达方式：[你的中文内容]"'
+    }
+];
+
+// 当前显示的示例索引
+let currentPromptIndex = 0;
+
 // 有趣的事实数据
 const funFacts = [
     "大语言模型可以理解并生成多种语言，包括中文、英文、日文等超过100种语言！",
@@ -27,6 +50,8 @@ let lastFactIndex = -1;
 
 // 初始化页面
 document.addEventListener('DOMContentLoaded', function() {
+    // 显示第一个提示词示例
+    showPromptExample(0);
     // 显示第一个有趣事实
     showRandomFact();
     
@@ -50,6 +75,29 @@ document.addEventListener('DOMContentLoaded', function() {
     // 添加卡片动画
     addCardAnimations();
 });
+
+// 显示指定索引的提示词示例
+function showPromptExample(index) {
+    const badPromptEl = document.getElementById('bad-prompt');
+    const goodPromptEl = document.getElementById('good-prompt');
+    const currentExampleEl = document.getElementById('current-example');
+
+    badPromptEl.textContent = promptExamples[index].bad;
+    goodPromptEl.textContent = promptExamples[index].good;
+    currentExampleEl.textContent = index + 1;
+}
+
+// 上一个示例
+function prevExample() {
+    currentPromptIndex = (currentPromptIndex - 1 + promptExamples.length) % promptExamples.length;
+    showPromptExample(currentPromptIndex);
+}
+
+// 下一个示例
+function nextExample() {
+    currentPromptIndex = (currentPromptIndex + 1) % promptExamples.length;
+    showPromptExample(currentPromptIndex);
+}
 
 // 显示随机有趣事实
 function showRandomFact() {
